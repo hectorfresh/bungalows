@@ -50,8 +50,13 @@ final class Validation
             $erreurs[] = "Il faut au moins un adulte.";
         }
 
-        // R3 : capacité — adultes + ceil(enfants/2) ≤ capacité.
-        $places = $adultes + (int) ceil($enfants / 2);
+        // Nombre d'enfants négatif (possible via une requête fabriquée) : refusé.
+        if ($enfants < 0) {
+            $erreurs[] = "Le nombre d'enfants ne peut pas être négatif.";
+        }
+
+        // R3 : capacité — adultes + ceil(enfants/2) ≤ capacité, en entiers.
+        $places = $adultes + intdiv($enfants + 1, 2);
         if ($places > (int) $bungalow['capacite']) {
             $erreurs[] = "Capacité dépassée : {$places} place(s) demandée(s) pour {$bungalow['capacite']}.";
         }
