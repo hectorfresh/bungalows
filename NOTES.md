@@ -29,7 +29,16 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Tableau de chevauchement :
+   | Période 1 | Période 2 | Chevauchement ? |
+   |---|---|---|
+   | 10 → 14 janvier | 14 → 16 janvier | Non |
+   | 10 → 14 janvier | 13 → 15 janvier | Oui |
+   | 10 → 20 janvier | 12 → 13 janvier | Oui |
+   | 10 → 12 janvier | 10 → 12 janvier | Oui |
+
+   Condition unique : `a1 < d2 ET a2 < d1`.
+   Avec `<` strict, un départ le jour J et une arrivée le jour J ne se chevauchent pas.
 2. 
 
 ## Bogue le plus instructif
