@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h59 | 1 | Contrôle de disponibilité R2 (`src/Disponibilite.php`) : une requête SQL réservations + fermetures, paramètre d'ignorée | `f579d59` | Arrivée le jour d'un départ acceptée, Rasoa occupé, fermeture Vanille (dans les 17/17 du niveau 1) | Bornes strictes `<` : le jour du départ n'est pas une nuit |
-| 2 | | | | | | |
+| 2 | 18/12 13h24 | 2 | Remises, taxe, acompte et devis complet (`src/Tarification.php`, route `/devis`) | `467c2bf` | Exemples A à H du TP au franc près, fidélité D/D2, acompte entier de G (77/77), cas HTTP devis et refus | Ordre respecté : nuits, sous-total, remise la plus forte, net, taxe, acompte |
 | 3 | | | | | | |
 
 ## Relectures croisées
@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `b198a3f` | La route ne doit tester la disponibilité que si la validation passe, sinon les refus se mélangent | Vérifié en HTTP : date invalide seule, occupant refusé ensuite |
-| 2 | | | |
+| 2 | `08cff4d` | Le séjour du 20 au 23 décembre fait 3 nuits de haute saison : minimum 3, donc accepté, pas un refus | Attendu de test corrigé de mon côté, aucun changement de code nécessaire |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
