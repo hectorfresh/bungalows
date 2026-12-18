@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** Hector (compte hectorfresh)
+**Numéro étudiant :** ETU4275
+**Binôme avec :** Johny Olivier (ETU4282)
 
 ## Règle
 
@@ -18,16 +18,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Enchaîner validation et disponibilité dans la route `/devis` sans mélanger les refus | Gardée, après vérification | Relu l'ordre des refus (date invalide seule, dispo seulement si valide), ajouté le rejet du bungalow inexistant et des enfants négatifs, commit sous mon compte | 15 jeux d'essai du TP + 2 cas (17/17), 4 cas en HTTP réel | `b198a3f` |
+| 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Relecture de la disponibilité de Johny : une seule requête SQL pour réservations et fermetures | Modifiée | Regroupé le comptage avec `UNION ALL`, vérifié les bornes `[arrivée, départ)` sur Rasoa et la fermeture Vanille | Cas limites du tableau de chevauchement, fermeture du 1er au 8 mars | `b198a3f` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : la disponibilité comptait réservations et fermetures en deux requêtes ; repéré en relisant le travail demandé du niveau 1, regroupé en une seule requête.
+2. Une chose comprise grâce à elle : l'ordre des refus — une date invalide s'affiche seule, et l'indisponibilité n'est testée que si la demande est valide.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R2, le chevauchement `a1 < d2 ET a2 < d1`, donc une arrivée le jour d'un départ reste libre.
 
 ## Déclaration
 
