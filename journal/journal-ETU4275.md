@@ -20,7 +20,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 11h42 | 1 | Validation R1/R3/R4 (`src/Validation.php`) | `f1ced5e` | 8 cas du niveau 1 (capacité, adulte, dates, durée) | Testé en CLI standalone, 8/8 |
 | 2 | 18/12 13h00 | 1 | Route `POST /devis` : bungalow inexistant, validation puis disponibilité (`public/index.php`) + garde-fou enfants négatifs | `b198a3f` | 15 jeux d'essai du TP + 2 cas en plus (17/17 en CLI) et 4 cas en HTTP | L'indisponibilité n'est testée que si la demande est valide |
 | 3 | 18/12 13h16 | 2 | Saisons, week-end et séjour minimal (`src/Saisons.php`) : coefficients par nuit, prix de nuit en entiers, minimum 5/3/1 | `08cff4d` | 12 bornes de saisons, prix du jeudi/vendredi/16 juillet, exemples E et H (dans les 77/77 du niveau 2) | Haute saison à cheval sur le nouvel an comparée en `MM-JJ` |
-| 4 | | | | | | |
+| 4 | 18/12 13h53 | 3 | Annulation R13/R14 (`src/Annulation.php`, route `/annuler/@id`) + table de décision dans `NOTES.md` écrite avant le code | `fe97ecc` | Cas Rakoto et haute saison août du TP revérifiés sur la page : annulation 0 %, déjà annulée, inconnue, séjour terminé | Seule la nuit d'arrivée compte pour doubler les seuils |
+| 5 | | | | | | |
 
 ## Relectures croisées
 
@@ -30,6 +31,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `f579d59` | Regrouper les conflits réservations + fermetures en une seule requête SQL, comme demandé au niveau 1 | Fait avant la route `b198a3f`, vérifié par les cas fermeture et Rasoa |
 | 2 | `467c2bf` | Fidélité inapplicable dès qu'une nuit est de haute saison (exemple E), mais seulement écartée si la longue durée est plus forte (exemple C) | Vérifié sur les exemples C, D, D2, E et G : 77/77 |
+| 3 | `afee693` | Le `BEGIN IMMEDIATE` doit partir avant le contrôle de disponibilité et la transaction doit se fermer même en refus | Vérifié par `concurrence.php` et par le doublon refusé sur la page |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
