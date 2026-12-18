@@ -8,6 +8,7 @@ use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\ProchaineArrivee;
 use Bungalows\Reservation;
 use Bungalows\Saisons;
 use Bungalows\Tarification;
@@ -57,7 +58,27 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', function () {
+    // Bonus A : prochaine arrivée libre (paramètres en GET, défauts raisonnables).
+    $q = Flight::request()->query;
+    $idBungalow = (int) ($q->id_bungalow ?: 1);
+    $nbNuits = (int) ($q->nb_nuits ?: 3);
+    $debut = (string) ($q->debut ?: jourDuFormulaire());
+
+    $db = Base::ouvrir();
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$idBungalow]);
+    $trouvee = $stmt->fetch() === false
+        ? 'Bungalow inexistant'
+        : (new ProchaineArrivee())->trouver($db, $idBungalow, $nbNuits, $debut) ?? 'Aucune dans un horizon d’un an';
+
+    page(['prochaine' => [
+        'id_bungalow' => $idBungalow,
+        'nb_nuits' => $nbNuits,
+        'debut' => $debut,
+        'resultat' => $trouvee,
+    ]]);
+});
 
 Flight::route('POST /devis', function () {
     $demande = demande();
