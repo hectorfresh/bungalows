@@ -4,9 +4,11 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\Saisons;
 use Bungalows\Tarification;
 use Bungalows\Validation;
@@ -97,13 +99,67 @@ Flight::route('POST /devis', function () {
             'erreurs' => $erreurs,
             'lignes' => $lignes,
             'detail' => $detail,
-            'reservable' => false,
+            'reservable' => $erreurs === [],
         ],
     ]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function ($id) {
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $stmt = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+    $stmt->execute([(int) $id]);
+    $reservation = $stmt->fetch();
+
+    if ($reservation === false) {
+        $message = ['type' => 'erreur', 'texte' => 'Réservation inconnue.'];
+    } elseif ($reservation['statut'] === 'ANNULEE') {
+        $message = ['type' => 'erreur', 'texte' => 'Réservation déjà annulée.'];
+    } elseif ($jour >= $reservation['depart']) {
+        $message = ['type' => 'erreur', 'texte' => 'Annulation refusée : séjour terminé (date égale ou postérieure au départ).'];
+    } else {
+        $calcul = (new Annulation())->calculer($reservation, $jour);
+        $db->prepare('UPDATE reservation SET statut = ?, penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?')
+            ->execute(['ANNULEE', $calcul['penalite'], $calcul['remboursement'], $jour, $reservation['id']]);
+        $ar = fn ($n) => number_format((int) $n, 0, ',', ' ') . ' Ar';
+        $message = ['type' => 'ok', 'texte' => "Réservation annulée : pénalité {$calcul['pourcentage']} % ({$ar($calcul['penalite'])}), remboursement {$ar($calcul['remboursement'])}, reste dû {$ar($calcul['reste_du'])}."];
+    }
+
+    page(['message' => $message]);
+});
+
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if ($bungalow === false) {
+        page(['saisie' => $demande, 'jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'Bungalow inexistant.']]);
+        return;
+    }
+
+    $resultat = (new Reservation())->reserver($db, $demande, $bungalow, $jour);
+    if ($resultat['ok']) {
+        $acompte = number_format((int) $resultat['devis']['acompte'], 0, ',', ' ') . ' Ar';
+        page([
+            'saisie' => $demande,
+            'jour' => $jour,
+            'message' => ['type' => 'ok', 'texte' => "Réservation enregistrée (n° {$resultat['id']}) : acompte de {$acompte} versé."],
+            'resultat' => ['erreurs' => [], 'lignes' => $resultat['devis']['lignes'], 'detail' => $resultat['devis']['detail'], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $demande,
+        'jour' => $jour,
+        'resultat' => ['erreurs' => $resultat['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false],
+    ]);
+});
 
 Flight::start();
