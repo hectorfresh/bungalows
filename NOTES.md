@@ -1,11 +1,11 @@
 # Notes du binôme
 
-**Binôme :** Hector, compte `hectorfresh` (A, ETU4275) et Johny Olivier (B, ETU4282)
+**Binôme :**RASOAMANANA Aro Mahefa Mamonjisoa, compte `hectorfresh` (A, ETU4275) et Johny Olivier (B, ETU4282)
 **Groupe / classe :** L3, semestre 5
 
 ## Répartition du travail
 
-| Niveau | Personne A (Hector) | Personne B (Johny) |
+| Niveau | Personne A (RASOAMANANA Aro Mahefa Mamonjisoa) | Personne B (Johny) |
 |---|---|---|
 | 1 | Validation R1/R3/R4, route `POST /devis` | Disponibilité R2 (`Disponibilite`) |
 | 2 | Saisons, week-end, séjour minimal R5–R7 (`Saisons`) | Remises, taxe, acompte R8–R12 (`Tarification`) |

@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** Johny Olivier
+**Nom et prénom :** AINAMBININA Johny Olivier
 **Numéro étudiant :** ETU4282
-**Binôme avec :** Hector (ETU4275)
+**Binôme avec :** RASOAMANANA Aro Mahefa Mamonjisoa (ETU4275)
 
 ## Règle
 
@@ -19,7 +19,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 1 | 18/12, avant 12h59 | Assistant IA (OpenCode) | Comptage des conflits réservations + fermetures en une requête SQL avec les bonnes bornes | Modifiée | Choix des `<` stricts après le tableau du TP (départ le jour J = libre), paramètre d'ignorée vérifié sur la réservation de Rasoa, commit sous mon compte | Base mémoire avec `seed.sql` : occupé, libre le jour d'un départ, fermeture bloquante | `f579d59` |
-| 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Tester la route `/devis` en HTTP, y compris la date impossible du 30 février en `curl` | Gardée | Relancé les cas acceptable / occupé / inexistant et noté l'ordre des refus avant de valider la route de Hector | 4 réponses HTTP vérifiées sur le serveur local | `b198a3f` |
+| 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Tester la route `/devis` en HTTP, y compris la date impossible du 30 février en `curl` | Gardée | Relancé les cas acceptable / occupé / inexistant et noté l'ordre des refus avant de valider la route deRASOAMANANA Aro Mahefa Mamonjisoa| 4 réponses HTTP vérifiées sur le serveur local | `b198a3f` |
 | 3 | 18/12, avant 13h24 | Assistant IA (OpenCode) | Remise la plus forte sans cumul (égalité = longue durée), fidélité comptée en base, acompte au millier supérieur et entier si arrivée dans moins de 7 jours | Gardée, après tests | Distingué « inapplicable » (haute saison, exemple E) et « écartée » (exemple C), courriel normalisé en SQL, taxe plafonnée à 7 nuits | Exemples A à H du TP au franc près, cas HTTP D et double refus minimal + occupé | `467c2bf` |
 | 4 | 18/12, avant 13h55 | Assistant IA (OpenCode) | Transaction `BEGIN IMMEDIATE` fermée dans tous les cas et preuve à deux connexions (sans verrou contre avec verrou) | Gardée, après tests sur la page | Refus « concurrent » transformé en message clair quand la base est verrouillée, `ROLLBACK` seulement si la transaction a démarré | `concurrence.php` : 2 conflits sans verrou, 1 seul avec ; enchaînement web devis → réservation → doublon refusé → annulation → re-réservation | `afee693` |
 | 5 | 18/12, avant 14h26 | Assistant IA (OpenCode) | Déclencheur SQLite qui refuse un INSERT chevauchant avec `CHEVAUCHEMENT`, mêmes bornes que la disponibilité | Gardée, après INSERT directs | Vérifié que l'arrivée le jour d'un départ reste acceptée ; gardé le fichier séparé, à charger dans la base, plutôt que de modifier le schéma fourni | Base de démo : accepté, refusé avec le message exact, accepté au jour J | `2c75f72` |

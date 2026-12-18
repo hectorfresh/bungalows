@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** Hector (compte hectorfresh)
+**Nom et prénom :** RASOAMANANA Aro Mahefa Mamonjisoa
 **Numéro étudiant :** ETU4275
-**Binôme avec :** Johny Olivier (ETU4282)
+**Binôme avec :** AINAMBININA Johny Olivier (ETU4282)
 
 ## Règle
 

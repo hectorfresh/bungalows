@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** Johny Olivier
+**Nom et prénom :** AINAMBININA Johny Olivier
 **Numéro étudiant :** ETU4282
-**Binôme avec :** Hector (ETU4275)
+**Binôme avec :** RASOAMANANA Aro Mahefa Mamonjisoa (ETU4275)
 
 ## Mode d'emploi
 
