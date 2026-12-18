@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** Johny Olivier
+**Numéro étudiant :** ETU4282
+**Binôme avec :** Hector (ETU4275)
 
 ## Règle
 
@@ -18,18 +18,21 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 18/12, avant 12h59 | Assistant IA (OpenCode) | Comptage des conflits réservations + fermetures en une requête SQL avec les bonnes bornes | Modifiée | Choix des `<` stricts après le tableau du TP (départ le jour J = libre), paramètre d'ignorée vérifié sur la réservation de Rasoa, commit sous mon compte | Base mémoire avec `seed.sql` : occupé, libre le jour d'un départ, fermeture bloquante | `f579d59` |
+| 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Tester la route `/devis` en HTTP, y compris la date impossible du 30 février en `curl` | Gardée | Relancé les cas acceptable / occupé / inexistant et noté l'ordre des refus avant de valider la route de Hector | 4 réponses HTTP vérifiées sur le serveur local | `b198a3f` |
+| 3 | 18/12, avant 13h24 | Assistant IA (OpenCode) | Remise la plus forte sans cumul (égalité = longue durée), fidélité comptée en base, acompte au millier supérieur et entier si arrivée dans moins de 7 jours | Gardée, après tests | Distingué « inapplicable » (haute saison, exemple E) et « écartée » (exemple C), courriel normalisé en SQL, taxe plafonnée à 7 nuits | Exemples A à H du TP au franc près, cas HTTP D et double refus minimal + occupé | `467c2bf` |
+| 4 | 18/12, avant 13h55 | Assistant IA (OpenCode) | Transaction `BEGIN IMMEDIATE` fermée dans tous les cas et preuve à deux connexions (sans verrou contre avec verrou) | Gardée, après tests sur la page | Refus « concurrent » transformé en message clair quand la base est verrouillée, `ROLLBACK` seulement si la transaction a démarré | `concurrence.php` : 2 conflits sans verrou, 1 seul avec ; enchaînement web devis → réservation → doublon refusé → annulation → re-réservation | `afee693` |
+| 5 | 18/12, avant 14h26 | Assistant IA (OpenCode) | Déclencheur SQLite qui refuse un INSERT chevauchant avec `CHEVAUCHEMENT`, mêmes bornes que la disponibilité | Gardée, après INSERT directs | Vérifié que l'arrivée le jour d'un départ reste acceptée ; gardé le fichier séparé, à charger dans la base, plutôt que de modifier le schéma fourni | Base de démo : accepté, refusé avec le message exact, accepté au jour J | `2c75f72` |
+| 6 | 18/12, après 14h26 | Assistant IA (OpenCode) | Générer les captures des états devis, refus, réservation, annulation depuis les pages réelles | Gardée, après relecture visuelle | Relu chaque image : devis A complet, refus occupé, message « enregistrée », ligne annulée avec pénalité | 4 fichiers PNG dans `captures/` | `ce4720f` |
+| 7 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : risque de fermer les bornes avec `<=`, ce qui aurait bloqué une arrivée le jour d'un départ ; repéré grâce au tableau de chevauchement du TP et corrigé en `<` strict.
+2. Une chose comprise grâce à elle : une fermeture se teste exactement comme une réservation, avec les mêmes bornes `[début, fin)` ; et un déclencheur SQL peut défendre la base même quand l'application ne passe pas.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R2, deux séjours qui se touchent le jour J ne se chevauchent pas — et R15, sans verrou entre le contrôle et l'insertion, deux clients peuvent tous les deux « voir libre ».
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
