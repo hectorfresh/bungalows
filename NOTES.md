@@ -40,7 +40,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
    Condition unique : `a1 < d2 ET a2 < d1`.
    Avec `<` strict, un départ le jour J et une arrivée le jour J ne se chevauchent pas.
 2. 
-
+ Une nuit d'hôtel va du soir au lendemain matin : le client qui part le 14 libère le bungalow le matin, le suivant arrive l'après-midi du 14. Exemple : dans les données de démo, Rakoto quitte Ylang le 14 janvier et Rasoa y arrive le 14 janvier — aucun conflit.
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
