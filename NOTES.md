@@ -23,9 +23,17 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+Pénalité en % du net (R13). La haute saison ne dépend que de la **nuit d'arrivée** (R14) :
+si elle est de haute saison, les seuils de jours sont doublés.
+
+| Jours avant l'arrivée | Hors haute saison | Haute saison (arrivée en haute saison) |
 |---|---|---|
-| | | |
+| 14 ou plus (28 ou plus) | 0 % | 0 % |
+| 7 à 13 (14 à 27) | 30 % | 30 % |
+| 2 à 6 (4 à 13) | 70 % | 70 % |
+| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
+
+Arrondie à l'ariary le plus proche. `remboursement = max(0, versé − pénalité)`, `reste dû = max(0, pénalité − versé)`.
 
 ## Réponses aux questions
 
