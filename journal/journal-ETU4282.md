@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** Johny Olivier
+**Numéro étudiant :** ETU4282
+**Binôme avec :** Hector (ETU4275)
 
 ## Mode d'emploi
 
@@ -17,8 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12 12h59 | 1 | Contrôle de disponibilité R2 (`src/Disponibilite.php`) : une requête SQL réservations + fermetures, paramètre d'ignorée | `f579d59` | Arrivée le jour d'un départ acceptée, Rasoa occupé, fermeture Vanille (dans les 17/17 du niveau 1) | Bornes strictes `<` : le jour du départ n'est pas une nuit |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
@@ -28,7 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `b198a3f` | La route ne doit tester la disponibilité que si la validation passe, sinon les refus se mélangent | Vérifié en HTTP : date invalide seule, occupant refusé ensuite |
 | 2 | | | |
 | 3 | | | |
 

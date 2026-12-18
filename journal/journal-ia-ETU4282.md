@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** Johny Olivier
+**Numéro étudiant :** ETU4282
+**Binôme avec :** Hector (ETU4275)
 
 ## Règle
 
@@ -18,16 +18,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 18/12, avant 12h59 | Assistant IA (OpenCode) | Comptage des conflits réservations + fermetures en une requête SQL avec les bonnes bornes | Modifiée | Choix des `<` stricts après le tableau du TP (départ le jour J = libre), paramètre d'ignorée vérifié sur la réservation de Rasoa, commit sous mon compte | Base mémoire avec `seed.sql` : occupé, libre le jour d'un départ, fermeture bloquante | `f579d59` |
+| 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Tester la route `/devis` en HTTP, y compris la date impossible du 30 février en `curl` | Gardée | Relancé les cas acceptable / occupé / inexistant et noté l'ordre des refus avant de valider la route de Hector | 4 réponses HTTP vérifiées sur le serveur local | `b198a3f` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : risque de fermer les bornes avec `<=`, ce qui aurait bloqué une arrivée le jour d'un départ ; repéré grâce au tableau de chevauchement du TP et corrigé en `<` strict.
+2. Une chose comprise grâce à elle : une fermeture se teste exactement comme une réservation, avec les mêmes bornes `[début, fin)`.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R2, deux séjours qui se touchent le jour J ne se chevauchent pas.
 
 ## Déclaration
 
