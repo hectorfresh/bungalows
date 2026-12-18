@@ -8,6 +8,7 @@ use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\Saisons;
 use Bungalows\Tarification;
 use Bungalows\Validation;
@@ -98,7 +99,7 @@ Flight::route('POST /devis', function () {
             'erreurs' => $erreurs,
             'lignes' => $lignes,
             'detail' => $detail,
-            'reservable' => false,
+            'reservable' => $erreurs === [],
         ],
     ]);
 });
@@ -128,7 +129,37 @@ Flight::route('POST /annuler/@id', function ($id) {
     page(['message' => $message]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if ($bungalow === false) {
+        page(['saisie' => $demande, 'jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'Bungalow inexistant.']]);
+        return;
+    }
+
+    $resultat = (new Reservation())->reserver($db, $demande, $bungalow, $jour);
+    if ($resultat['ok']) {
+        $acompte = number_format((int) $resultat['devis']['acompte'], 0, ',', ' ') . ' Ar';
+        page([
+            'saisie' => $demande,
+            'jour' => $jour,
+            'message' => ['type' => 'ok', 'texte' => "Réservation enregistrée (n° {$resultat['id']}) : acompte de {$acompte} versé."],
+            'resultat' => ['erreurs' => [], 'lignes' => $resultat['devis']['lignes'], 'detail' => $resultat['devis']['detail'], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $demande,
+        'jour' => $jour,
+        'resultat' => ['erreurs' => $resultat['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false],
+    ]);
+});
 
 Flight::start();
