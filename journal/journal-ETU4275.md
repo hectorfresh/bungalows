@@ -21,7 +21,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 13h00 | 1 | Route `POST /devis` : bungalow inexistant, validation puis disponibilité (`public/index.php`) + garde-fou enfants négatifs | `b198a3f` | 15 jeux d'essai du TP + 2 cas en plus (17/17 en CLI) et 4 cas en HTTP | L'indisponibilité n'est testée que si la demande est valide |
 | 3 | 18/12 13h16 | 2 | Saisons, week-end et séjour minimal (`src/Saisons.php`) : coefficients par nuit, prix de nuit en entiers, minimum 5/3/1 | `08cff4d` | 12 bornes de saisons, prix du jeudi/vendredi/16 juillet, exemples E et H (dans les 77/77 du niveau 2) | Haute saison à cheval sur le nouvel an comparée en `MM-JJ` |
 | 4 | 18/12 13h53 | 3 | Annulation R13/R14 (`src/Annulation.php`, route `/annuler/@id`) + table de décision dans `NOTES.md` écrite avant le code | `fe97ecc` | Cas Rakoto et haute saison août du TP revérifiés sur la page : annulation 0 %, déjà annulée, inconnue, séjour terminé | Seule la nuit d'arrivée compte pour doubler les seuils |
-| 5 | | | | | | |
+| 5 | 18/12 14h18 | Bonus | Prochaine arrivée libre (bonus A, `src/ProchaineArrivee.php` + section sur la page) | `59c3266` | Sur la page : Ylang 4 nuits dès le 10/01 → 16/01, Vanille 3 nuits dès le 27/02 → 08/03, « aucune » dans l'horizon testée | Recherche jour par jour, horizon d'un an |
+| 6 | 18/12, après 14h26 | Doc | Rédaction de `NOTES.md` : répartition, architecture, 10 cas limites, réponses Q3–Q7 et bonus, bogue | `c676093` | Relecture des chiffres et des cas du TP (exemples A–H, question 5) | Le bogue du 20–23 décembre : l'attendu du test était faux, pas le code |
+| 7 | | | | | | |
 
 ## Relectures croisées
 
@@ -38,6 +40,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | `92156f1` |
+| 2 | `niveau-2` | `bbee785` |
+| 3 | `niveau-3` | `ec31333` |
