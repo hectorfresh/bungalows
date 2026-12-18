@@ -20,7 +20,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h59 | 1 | Contrôle de disponibilité R2 (`src/Disponibilite.php`) : une requête SQL réservations + fermetures, paramètre d'ignorée | `f579d59` | Arrivée le jour d'un départ acceptée, Rasoa occupé, fermeture Vanille (dans les 17/17 du niveau 1) | Bornes strictes `<` : le jour du départ n'est pas une nuit |
 | 2 | 18/12 13h24 | 2 | Remises, taxe, acompte et devis complet (`src/Tarification.php`, route `/devis`) | `467c2bf` | Exemples A à H du TP au franc près, fidélité D/D2, acompte entier de G (77/77), cas HTTP devis et refus | Ordre respecté : nuits, sous-total, remise la plus forte, net, taxe, acompte |
 | 3 | 18/12 13h55 | 3 | Réservation sûre R15 (`src/Reservation.php` en `BEGIN IMMEDIATE`, route `/reserver`) + script `concurrence.php` | `afee693` | Sur la page : devis, réservation, doublon refusé, annulation puis re-réservation acceptée ; août net 1 458 000 / versé 438 000 ; concurrence (a) 2 conflits, (b) refusée | `cree_le` = date simulée du formulaire, acompte enregistré comme versé |
-| 4 | | | | | | |
+| 4 | 18/12 14h26 | Bonus | Déclencheur anti-chevauchement (bonus B, `bonus-declencheur.sql`) | `2c75f72` | INSERT directs : 1er accepté, chevauchement refusé (`CHEVAUCHEMENT`), arrivée le jour du départ acceptée | La base refuse même hors application |
+| 5 | 18/12, après 14h26 | Doc | Captures d'écran de la page : devis, refus, réservation, annulation (`captures/`) | `ce4720f` | Pages relues une par une après génération depuis le serveur local | Vérifier que chaque capture montre bien son état |
+| 6 | | | | | | |
 
 ## Relectures croisées
 
@@ -37,6 +39,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | `92156f1` |
+| 2 | `niveau-2` | `bbee785` |
+| 3 | `niveau-3` | `ec31333` |
