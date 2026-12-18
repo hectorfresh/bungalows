@@ -20,7 +20,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 1 | 18/12, avant 12h59 | Assistant IA (OpenCode) | Comptage des conflits réservations + fermetures en une requête SQL avec les bonnes bornes | Modifiée | Choix des `<` stricts après le tableau du TP (départ le jour J = libre), paramètre d'ignorée vérifié sur la réservation de Rasoa, commit sous mon compte | Base mémoire avec `seed.sql` : occupé, libre le jour d'un départ, fermeture bloquante | `f579d59` |
 | 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Tester la route `/devis` en HTTP, y compris la date impossible du 30 février en `curl` | Gardée | Relancé les cas acceptable / occupé / inexistant et noté l'ordre des refus avant de valider la route de Hector | 4 réponses HTTP vérifiées sur le serveur local | `b198a3f` |
-| 3 | | | | | | | |
+| 3 | 18/12, avant 13h24 | Assistant IA (OpenCode) | Remise la plus forte sans cumul (égalité = longue durée), fidélité comptée en base, acompte au millier supérieur et entier si arrivée dans moins de 7 jours | Gardée, après tests | Distingué « inapplicable » (haute saison, exemple E) et « écartée » (exemple C), courriel normalisé en SQL, taxe plafonnée à 7 nuits | Exemples A à H du TP au franc près, cas HTTP D et double refus minimal + occupé | `467c2bf` |
+| 4 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 

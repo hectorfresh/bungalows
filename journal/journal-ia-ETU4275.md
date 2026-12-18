@@ -20,7 +20,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 1 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Enchaîner validation et disponibilité dans la route `/devis` sans mélanger les refus | Gardée, après vérification | Relu l'ordre des refus (date invalide seule, dispo seulement si valide), ajouté le rejet du bungalow inexistant et des enfants négatifs, commit sous mon compte | 15 jeux d'essai du TP + 2 cas (17/17), 4 cas en HTTP réel | `b198a3f` |
 | 2 | 18/12, avant 13h00 | Assistant IA (OpenCode) | Relecture de la disponibilité de Johny : une seule requête SQL pour réservations et fermetures | Modifiée | Regroupé le comptage avec `UNION ALL`, vérifié les bornes `[arrivée, départ)` sur Rasoa et la fermeture Vanille | Cas limites du tableau de chevauchement, fermeture du 1er au 8 mars | `b198a3f` |
-| 3 | | | | | | | |
+| 3 | 18/12, avant 13h16 | Assistant IA (OpenCode) | Bornes de saisons dont celle à cheval sur le nouvel an, et arrondi du prix de nuit sans `float` | Gardée, après tests | Comparaisons en `MM-JJ` sur le texte de la nuit, arrondi en entiers (`intdiv(... + 5000, 10000)`) | 12 dates bornes des 3 saisons, prix du 16 juillet en haute saison + week-end | `08cff4d` |
+| 4 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 

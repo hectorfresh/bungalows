@@ -5,7 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\Saisons;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -63,12 +66,27 @@ Flight::route('POST /devis', function () {
     $stmt->execute([$demande['id_bungalow']]);
     $bungalow = $stmt->fetch();
 
+    $lignes = [];
+    $detail = [];
     if ($bungalow === false) {
         $erreurs = ['Bungalow inexistant.'];
     } else {
         $erreurs = (new Validation())->verifier($demande, $bungalow, $jour);
-        if ($erreurs === [] && !(new Disponibilite())->estLibre($db, (int) $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
-            $erreurs[] = 'Bungalow occupé : un séjour confirmé ou une fermeture couvre cette période.';
+        if ($erreurs === []) {
+            // Demande valide : séjour minimal (R7) et disponibilité (R2), refus cumulables.
+            $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+            $minimum = (new Saisons())->minimumSejour($nuits);
+            if (count($nuits) < $minimum) {
+                $erreurs[] = "Séjour trop court : {$minimum} nuits minimum requises pour ces dates.";
+            }
+            if (!(new Disponibilite())->estLibre($db, (int) $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+                $erreurs[] = 'Bungalow occupé : un séjour confirmé ou une fermeture couvre cette période.';
+            }
+            if ($erreurs === []) {
+                $devis = (new Tarification())->calculer($db, $bungalow, $demande, $jour);
+                $lignes = $devis['lignes'];
+                $detail = $devis['detail'];
+            }
         }
     }
 
@@ -77,8 +95,8 @@ Flight::route('POST /devis', function () {
         'jour' => $jour,
         'resultat' => [
             'erreurs' => $erreurs,
-            'lignes' => $erreurs === [] ? [['Résultat', 'Demande acceptable']] : [],
-            'detail' => [],
+            'lignes' => $lignes,
+            'detail' => $detail,
             'reservable' => false,
         ],
     ]);
